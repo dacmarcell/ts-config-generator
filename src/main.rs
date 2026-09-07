@@ -14,20 +14,12 @@ fn init_config() -> Result<Option<Config>, Box<dyn Error>> {
 		..ColorfulTheme::default()
 	};
 
-	let ascii_art = r#"
-			$$$$$$$$\ $$$$$$\          $$\                                   $$\          $$\                       
-			\__$$  __$$  __$$\         $$ |                                  $$ |         $$ |                      
-				$$ |  $$ /  \__|      $$$$$$\   $$$$$$\ $$$$$$\$$$$\  $$$$$$\ $$ |$$$$$$\$$$$$$\   $$$$$$\  $$$$$$$\ 
-				$$ |  \$$$$$$\        \_$$  _| $$  __$$\$$  _$$  _$$\$$  __$$\$$ |\____$$\_$$  _| $$  __$$\$$  _____|
-				$$ |   \____$$\         $$ |   $$$$$$$$ $$ / $$ / $$ $$ /  $$ $$ |$$$$$$$ |$$ |   $$$$$$$$ \$$$$$$\  
-				$$ |  $$\   $$ |        $$ |$$\$$   ____$$ | $$ | $$ $$ |  $$ $$ $$  __$$ |$$ |$$\$$   ____|\____$$\ 
-				$$ |  \$$$$$$  |        \$$$$  \$$$$$$$\$$ | $$ | $$ $$$$$$$  $$ \$$$$$$$ |\$$$$  \$$$$$$$\$$$$$$$  |
-				\__|   \______/          \____/ \_______\__| \__| \__$$  ____/\__|\_______| \____/ \_______\_______/ 
-																														$$ |                                            
-																														\__|                                            
-	"#;
+	let title = " TS Config Generator ";
+	let border = "─".repeat(title.chars().count());
 
-	println!("{}", style(ascii_art).blue());
+	println!("{}", style(format!("┌{}┐", border)).cyan());
+	println!("{}{}{}", style("│").cyan(), style(title).yellow().bold(), style("│").cyan());
+	println!("{}", style(format!("└{}┘", border)).cyan());
 
 	let template = Select::with_theme(&theme)
 		.with_prompt("Choose a template")
